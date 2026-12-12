@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-preview-paged data-test002-admin="" lang="zh-CN">
 
-<head><meta name="vista-template" content="admin:1:8a480d23fbd5">
+<head><meta name="vista-template" content="admin:1:31a4de8b3a81">
 <!--vista:demo--><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'">
 <script >// Static demo only. Worker responses must omit this script.
 (() => {
@@ -21532,8 +21532,8 @@ html[data-test002-admin] .module .module-label{font-size:19px;letter-spacing:-.3
 html[data-test002-admin] .test002-dock{--ot-dock-radius:23px;--ot-nav-padding:7px;background:var(--glass);backdrop-filter:blur(28px) saturate(155%);border-color:var(--ot-hairline);box-shadow:0 8px 25px #0002,inset 0 1px 0 #ffffff0a;bottom:calc(22px + env(safe-area-inset-bottom))}
 html[data-test002-admin] .test002-dock .test002-tab{font-weight:500}
 html[data-test002-admin] .test002-more,html[data-test002-admin] .ot-help-panel{background:var(--glass);backdrop-filter:blur(36px) saturate(140%);border:1px solid var(--ot-hairline)}
-html:not([data-test002-admin]) body{background:var(--admin-bg-base)!important}
-html:not([data-test002-admin]) body .card-container{border:1px solid var(--ot-hairline);background:var(--bg-primary);box-shadow:0 20px 65px #0002;border-radius:26px}
+html:not([data-test002-admin]) body{background:var(--vista-canvas)!important;--input-bg:var(--vista-field)}
+html:not([data-test002-admin]) body .card-container{border:1px solid var(--vista-line);background:var(--vista-sheet);box-shadow:var(--vista-float);border-radius:26px}
 html body #loginBtn{border-radius:13px;box-shadow:none}
 @media(max-width:900px){.v-ring{width:128px}.v-ring strong{font-size:23px}.v-stats b{font-size:24px}.v-row svg{width:20%}.v-tests section{padding:20px 18px 6px}.v-row{gap:8px}.v-row b{width:60px}.v-row{font-size:14px}}
 @media(max-width:740px){html[data-test002-admin] .page-wrapper{padding-top:16px}html[data-test002-admin] .page-wrapper>.card-container{gap:14px}html[data-test002-admin] .card-container>.header{gap:8px}html[data-test002-admin] .card-container>.header .test002-brand{font-size:20px}.v-switch button{padding:0 10px;font-size:13px}.v-heading{margin:8px 0 0}.v-heading h1{font-size:25px}.v-heading span,.v-foot{font-size:12px}.v-tests{grid-template-columns:1fr;gap:14px}.v-row svg{width:24%}.v-row{height:54px}.v-head h2,.v-tests h2,html[data-test002-admin] .module .module-label{font-size:17px}.v-head span{font-size:12px}
@@ -46848,7 +46848,9 @@ html[data-test002-admin] .test002-dock .test002-more .vista-icon{pointer-events:
 
 			faqLoadPromise = (async function () {
 				try {
-					const text = JSON.stringify([{Q:'这里的数据来自哪里？',A:'用量和延迟是界面演示数据，不会连接真实账户。'},{Q:'怎么切换布局？',A:'使用顶栏的滚动和分页按钮。'}]);
+					const text = vistaWizardPreview
+						? JSON.stringify([{Q:'这里的数据来自哪里？',A:'预览使用测试数据，不会连接真实账户。'},{Q:'怎么切换布局？',A:'使用顶栏的滚动和分页按钮。'}])
+						: await fetchWithAutoMirror(FAQ_URL + '?_t=' + Date.now(), '常见问题');
 					const parsed = JSON.parse(text);
 					const normalized = normalizeFaqData(parsed);
 					if (!normalized.length) throw new Error('常见问题数据为空或格式不正确');
@@ -47232,4 +47234,4 @@ html[data-test002-admin] .test002-dock .test002-more .vista-icon{pointer-events:
 
 </html>
 
-<!--vista-signature:oyCc9ZMHKHDRH/76H9tUTBleoSQIZ2OH1ZTZACV6XHwwET8E+jIKI1xeQLuFdm8+ZKT6EkobfxPQWe2gWMXWRA==-->
+<!--vista-signature:K0fSPFGaC07pjKyv+KGco60Gdhsfe+giUHvzVAafy9IvEbPvi1Uz5zyGgg5hPWoY7wgGtHroc6SEbKozOQUNmg==-->
